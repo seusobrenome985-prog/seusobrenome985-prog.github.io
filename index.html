@@ -244,6 +244,9 @@
         <p id="download-count" class="download-count" aria-live="polite">
             Carregando contador...
         </p>
+        <p style="margin: 5px 0 0; color: #8792a6; font-size: 11px;">
+            Contador fornecido por <a href="https://counterapi.com/" target="_blank" rel="noopener noreferrer" style="color: #9dbdff;">CounterAPI</a>.
+        </p>
 
         <br>
 
@@ -279,10 +282,9 @@
                 throw new Error("Valor de contador inválido");
             }
 
+            const formattedCount = count.toLocaleString("pt-BR");
             countElement.textContent =
-                count === 1
-                    ? "1 clique no botão de download"
-                    : count.toLocaleString("pt-BR") + " cliques no botão de download";
+                formattedCount + (count === 1 ? " clique registrado. Você pode ser o próximo!" : " cliques registrados. Você pode ser o próximo!");
         }
 
         // Apenas consulta o total. Não adiciona um clique ao abrir o site.
