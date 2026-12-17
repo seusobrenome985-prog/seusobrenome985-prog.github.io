@@ -267,58 +267,63 @@
     <p>Desenvolvido com foco na criação mobile.</p>
 </footer>
 
+<script src="https://counterapi.com/counterapi.embed.js"></script>
 <script>
     // Contador público de cliques no botão de download.
-    // O contador é armazenado pelo serviço CounterAPI, não pelo GitHub Pages.
     (function () {
-        const counterUrl = "https://counterapi.com/api/estudio-speed.github.io/download-clicks/studio-speed-apk";
+        const namespace = "seusobrenome985-prog.github.io";
+        const action = "downloadClick";
+        const key = "studio-speed-apk";
         const countElement = document.getElementById("download-count");
         const downloadButton = document.getElementById("download-button");
 
         function showCount(value) {
             const count = Number(value);
-
             if (!Number.isFinite(count) || count < 0) {
-                throw new Error("Valor de contador inválido");
+                countElement.textContent = "Contador temporariamente indisponível";
+                return;
             }
 
             const formattedCount = count.toLocaleString("pt-BR");
             countElement.textContent =
-                formattedCount + (count === 1 ? " clique registrado. Você pode ser o próximo!" : " cliques registrados. Você pode ser o próximo!");
+                formattedCount + (count === 1
+                    ? " clique registrado. Você pode ser o próximo!"
+                    : " cliques registrados. Você pode ser o próximo!");
         }
 
-        // Apenas consulta o total. Não adiciona um clique ao abrir o site.
-        fetch(counterUrl + "?readOnly=true", { cache: "no-store" })
-            .then(function (response) {
-                if (!response.ok) throw new Error("Falha ao consultar contador");
-                return response.json();
-            })
-            .then(function (data) {
-                showCount(data.value);
-            })
-            .catch(function () {
+        function waitForCounterApi(callback, attempts) {
+            if (window.counterApi) {
+                callback();
+                return;
+            }
+
+            if (attempts <= 0) {
                 countElement.textContent = "Contador temporariamente indisponível";
+                return;
+            }
+
+            setTimeout(function () {
+                waitForCounterApi(callback, attempts - 1);
+            }, 200);
+        }
+
+        waitForCounterApi(function () {
+            counterApi.read(key, action, namespace, {}, function (error, result) {
+                if (error || !result) {
+                    countElement.textContent = "Contador temporariamente indisponível";
+                    return;
+                }
+                showCount(result.value);
             });
 
-        // Registra somente quando alguém toca no botão Baixar APK.
-        downloadButton.addEventListener("click", function () {
-            fetch(counterUrl, {
-                method: "GET",
-                mode: "cors",
-                keepalive: true,
-                cache: "no-store"
-            })
-            .then(function (response) {
-                if (!response.ok) throw new Error("Falha ao registrar clique");
-                return response.json();
-            })
-            .then(function (data) {
-                showCount(data.value);
-            })
-            .catch(function () {
-                // A falha do contador não impede o download do APK.
+            downloadButton.addEventListener("click", function () {
+                counterApi.increment(key, action, namespace, {}, function (error, result) {
+                    if (!error && result) {
+                        showCount(result.value);
+                    }
+                });
             });
-        });
+        }, 25);
     })();
 </script>
 
