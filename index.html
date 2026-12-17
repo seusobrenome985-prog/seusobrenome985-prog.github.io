@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -114,11 +113,29 @@
             color: white;
             text-decoration: none;
             font-weight: bold;
+            transition: background 0.2s ease, transform 0.2s ease;
         }
 
-        .button.disabled {
-            background: #46536b;
-            cursor: default;
+        .button:hover {
+            background: #2368e8;
+            transform: translateY(-2px);
+        }
+
+        .button:focus-visible {
+            outline: 3px solid #ffffff;
+            outline-offset: 4px;
+        }
+
+        .release-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: #9dbdff;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .release-link:hover {
+            text-decoration: underline;
         }
 
         footer {
@@ -145,7 +162,7 @@
         desenvolver jogos diretamente pelo celular.
     </p>
 
-    <span class="beta">VERSÃO BETA EM PREPARAÇÃO</span>
+    <span class="beta">VERSÃO BETA DISPONÍVEL</span>
 </div>
 
 <main>
@@ -203,10 +220,28 @@
         <h2>Baixe o Estúdio Speed</h2>
 
         <p class="description">
-            A primeira versão estará disponível em breve.
+            Estúdio Speed Beta 1.0 para Android.
+            O download é disponibilizado pelo GitHub Releases.
         </p>
 
-        <span class="button disabled">APK em breve</span>
+        <a
+            class="button"
+            href="https://github.com/seusobrenome985-prog/seusobrenome985-prog.github.io/releases/download/v1.0.0-beta/app-Studio_Speed.apk"
+            aria-label="Baixar Estúdio Speed Beta 1.0 para Android"
+        >
+            Baixar APK
+        </a>
+
+        <br>
+
+        <a
+            class="release-link"
+            href="https://github.com/seusobrenome985-prog/seusobrenome985-prog.github.io/releases/tag/v1.0.0-beta"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            Ver detalhes da versão Beta 1.0
+        </a>
     </section>
 
 </main>
