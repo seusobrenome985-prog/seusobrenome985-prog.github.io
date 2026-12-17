@@ -267,7 +267,88 @@
     <p>Desenvolvido com foco na criação mobile.</p>
 </footer>
 
-<script src="https://counterapi.com/counterapi.embed.js"></script>
+<script>
+    // Contador público de cliques no botão de download.
+    // JSONP evita bloqueios de CORS em navegadores móveis.
+    (function () {
+        const namespace = "seusobrenome985-prog.github.io";
+        const action = "downloadClick";
+        const key = "studio-speed-apk";
+        const countElement = document.getElementById("download-count");
+        const downloadButton = document.getElementById("download-button");
+        let callbackId = 0;
+
+        function showCount(value) {
+            const count = Number(value);
+            if (!Number.isFinite(count) || count < 0) {
+                countElement.textContent = "Contador temporariamente indisponível";
+                return;
+            }
+
+            const formattedCount = count.toLocaleString("pt-BR");
+            countElement.textContent = formattedCount +
+                (count === 1
+                    ? " clique registrado. Você pode ser o próximo!"
+                    : " cliques registrados. Você pode ser o próximo!");
+        }
+
+        function requestCount(increment) {
+            const callbackName = "__studioSpeedCounter" + (++callbackId);
+            const script = document.createElement("script");
+            let finished = false;
+
+            const timeout = window.setTimeout(function () {
+                if (finished) return;
+                finished = true;
+                delete window[callbackName];
+                script.remove();
+                if (!increment) {
+                    countElement.textContent = "Contador temporariamente indisponível";
+                }
+            }, 10000);
+
+            window[callbackName] = function (response) {
+                if (finished) return;
+                finished = true;
+                window.clearTimeout(timeout);
+                delete window[callbackName];
+                script.remove();
+
+                if (response && Number.isFinite(Number(response.value))) {
+                    showCount(response.value);
+                } else if (!increment) {
+                    countElement.textContent = "Contador temporariamente indisponível";
+                }
+            };
+
+            const base = "https://counterapi.com/api/" +
+                encodeURIComponent(namespace) + "/" +
+                encodeURIComponent(action) + "/" +
+                encodeURIComponent(key);
+
+            script.onerror = function () {
+                if (finished) return;
+                finished = true;
+                window.clearTimeout(timeout);
+                delete window[callbackName];
+                script.remove();
+                if (!increment) {
+                    countElement.textContent = "Contador temporariamente indisponível";
+                }
+            };
+
+            script.src = base + "?callback=" + encodeURIComponent(callbackName) +
+                (increment ? "" : "&readOnly=true");
+            document.head.appendChild(script);
+        }
+
+        requestCount(false);
+
+        downloadButton.addEventListener("click", function () {
+            requestCount(true);
+        });
+    })();
+</script>
 <script>
     // Contador público de cliques no botão de download.
     (function () {
