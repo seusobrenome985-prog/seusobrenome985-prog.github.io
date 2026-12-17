@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10131c">
+    <meta name="description" content="Estúdio Speed: crie jogos para Roblox diretamente pelo celular.">
+    <title>Estúdio Speed — Crie pelo celular</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #10131c;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            padding: 22px 8%;
+            background: #171d2a;
+            border-bottom: 1px solid #293247;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 90px 20px;
+            background: linear-gradient(145deg, #202c43, #10131c);
+        }
+
+        .hero h1 {
+            font-size: clamp(35px, 8vw, 60px);
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: #b8c3d6;
+            font-size: 17px;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .beta {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 8px 16px;
+            border: 1px solid #448aff;
+            border-radius: 30px;
+            color: #78aaff;
+            font-size: 13px;
+        }
+
+        main {
+            max-width: 950px;
+            margin: auto;
+            padding: 50px 22px;
+        }
+
+        section {
+            margin-bottom: 55px;
+        }
+
+        h2 {
+            font-size: 27px;
+        }
+
+        .description {
+            color: #b8c3d6;
+            line-height: 1.8;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .feature {
+            background: #1b2231;
+            border: 1px solid #303b50;
+            padding: 22px;
+            border-radius: 12px;
+        }
+
+        .feature p {
+            color: #b8c3d6;
+            line-height: 1.6;
+        }
+
+        .download {
+            text-align: center;
+            background: #1b2231;
+            padding: 35px 20px;
+            border-radius: 15px;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 15px 28px;
+            border-radius: 9px;
+            background: #347cff;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .button.disabled {
+            background: #46536b;
+            cursor: default;
+        }
+
+        footer {
+            padding: 30px;
+            text-align: center;
+            color: #8792a6;
+            border-top: 1px solid #293247;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ESTÚDIO SPEED</div>
+</header>
+
+<div class="hero">
+    <h1>Crie. Desenvolva. Publique.</h1>
+
+    <p>
+        Uma ferramenta de desenvolvimento para Roblox,
+        criada para permitir que qualquer pessoa possa
+        desenvolver jogos diretamente pelo celular.
+    </p>
+
+    <span class="beta">VERSÃO BETA EM PREPARAÇÃO</span>
+</div>
+
+<main>
+
+    <section>
+        <h2>Sobre o projeto</h2>
+
+        <p class="description">
+            O Estúdio Speed é um editor mobile de desenvolvimento
+            para Roblox. O projeto nasceu com um objetivo:
+            dar oportunidade para pessoas que não possuem
+            um computador também criarem seus próprios jogos.
+        </p>
+    </section>
+
+    <section>
+        <h2>Recursos do editor</h2>
+
+        <div class="features">
+
+            <div class="feature">
+                <h3>Editor 3D</h3>
+                <p>Criação e edição de ambientes diretamente pelo celular.</p>
+            </div>
+
+            <div class="feature">
+                <h3>Scripts</h3>
+                <p>Editor de código e ferramentas para desenvolver sistemas.</p>
+            </div>
+
+            <div class="feature">
+                <h3>Animações</h3>
+                <p>Criação e edição de animações para personagens.</p>
+            </div>
+
+            <div class="feature">
+                <h3>Terreno</h3>
+                <p>Ferramentas para construir mapas e ambientes.</p>
+            </div>
+
+            <div class="feature">
+                <h3>Play Test</h3>
+                <p>Teste seus projetos durante o desenvolvimento.</p>
+            </div>
+
+            <div class="feature">
+                <h3>Publicação</h3>
+                <p>Ferramentas para publicar seus jogos na Roblox.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="download">
+        <h2>Baixe o Estúdio Speed</h2>
+
+        <p class="description">
+            A primeira versão estará disponível em breve.
+        </p>
+
+        <span class="button disabled">APK em breve</span>
+    </section>
+
+</main>
+
+<footer>
+    Estúdio Speed © 2026
+    <p>Desenvolvido com foco na criação mobile.</p>
+</footer>
+
+</body>
+</html>
