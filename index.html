@@ -1,375 +1,412 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#10131c">
-    <meta name="description" content="Estúdio Speed: crie jogos para Roblox diretamente pelo celular.">
-    <title>Estúdio Speed — Crie pelo celular</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            background: #10131c;
-            color: #ffffff;
-            font-family: Arial, sans-serif;
-        }
-
-        header {
-            padding: 22px 8%;
-            background: #171d2a;
-            border-bottom: 1px solid #293247;
-        }
-
-        .logo {
-            font-size: 23px;
-            font-weight: bold;
-            letter-spacing: 1px;
-        }
-
-        .hero {
-            text-align: center;
-            padding: 90px 20px;
-            background: linear-gradient(145deg, #202c43, #10131c);
-        }
-
-        .hero h1 {
-            font-size: clamp(35px, 8vw, 60px);
-            margin-bottom: 15px;
-        }
-
-        .hero p {
-            color: #b8c3d6;
-            font-size: 17px;
-            line-height: 1.6;
-            max-width: 600px;
-            margin: auto;
-        }
-
-        .beta {
-            display: inline-block;
-            margin-top: 25px;
-            padding: 8px 16px;
-            border: 1px solid #448aff;
-            border-radius: 30px;
-            color: #78aaff;
-            font-size: 13px;
-        }
-
-        main {
-            max-width: 950px;
-            margin: auto;
-            padding: 50px 22px;
-        }
-
-        section {
-            margin-bottom: 55px;
-        }
-
-        h2 {
-            font-size: 27px;
-        }
-
-        .description {
-            color: #b8c3d6;
-            line-height: 1.8;
-        }
-
-        .features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 15px;
-        }
-
-        .feature {
-            background: #1b2231;
-            border: 1px solid #303b50;
-            padding: 22px;
-            border-radius: 12px;
-        }
-
-        .feature p {
-            color: #b8c3d6;
-            line-height: 1.6;
-        }
-
-        .download {
-            text-align: center;
-            background: #1b2231;
-            padding: 35px 20px;
-            border-radius: 15px;
-        }
-
-        .button {
-            display: inline-block;
-            margin-top: 15px;
-            padding: 15px 28px;
-            border-radius: 9px;
-            background: #347cff;
-            color: white;
-            text-decoration: none;
-            font-weight: bold;
-            transition: background 0.2s ease, transform 0.2s ease;
-        }
-
-        .button:hover {
-            background: #2368e8;
-            transform: translateY(-2px);
-        }
-
-        .button:focus-visible {
-            outline: 3px solid #ffffff;
-            outline-offset: 4px;
-        }
-
-        .download-count {
-            min-height: 24px;
-            margin: 16px 0 0;
-            color: #9dbdff;
-            font-size: 14px;
-            font-weight: bold;
-        }
-
-        .release-link {
-            display: inline-block;
-            margin-top: 18px;
-            color: #9dbdff;
-            font-size: 14px;
-            text-decoration: none;
-        }
-
-        .release-link:hover {
-            text-decoration: underline;
-        }
-
-        footer {
-            padding: 30px;
-            text-align: center;
-            color: #8792a6;
-            border-top: 1px solid #293247;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="Estúdio Speed é um editor mobile independente para criar, editar, testar e publicar experiências Roblox pelo Android.">
+  <meta property="og:title" content="Estúdio Speed — Desenvolvimento Roblox no Android">
+  <meta property="og:description" content="Um fluxo de criação mobile para tirar suas ideias do papel. Conheça o editor, os recursos e a versão Beta.">
+  <meta property="og:type" content="website">
+  <title>Estúdio Speed — Crie no Android</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090d18;
+      --surface: #101827;
+      --surface-2: #151f32;
+      --line: rgba(166, 186, 226, .14);
+      --text: #f4f7ff;
+      --muted: #aab6cc;
+      --blue: #78a7ff;
+      --cyan: #72e0d0;
+      --purple: #a78bfa;
+      --radius: 22px;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 80% 0%, rgba(70, 105, 190, .19), transparent 38rem),
+        radial-gradient(ellipse at 0% 32%, rgba(88, 65, 160, .12), transparent 34rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--cyan);
+      outline-offset: 4px;
+      border-radius: 8px;
+    }
+    .container { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(9, 13, 24, .82);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 800; letter-spacing: -.04em; }
+    .brand-mark {
+      width: 38px; height: 38px; display: grid; place-items: center;
+      border-radius: 12px; color: #07101b; font-weight: 950;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      box-shadow: 0 8px 28px rgba(92, 164, 255, .2);
+    }
+    .brand span:last-child { font-size: 16px; }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a { color: var(--muted); font-size: 13px; font-weight: 650; text-decoration: none; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta { padding: 10px 15px; border: 1px solid rgba(120, 167, 255, .38); border-radius: 11px; color: var(--text) !important; }
+    .hero { padding: 94px 0 76px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 50px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 7px 11px; border: 1px solid rgba(114, 224, 208, .24);
+      border-radius: 999px; color: #a8eee3; background: rgba(114, 224, 208, .07);
+      font-size: 11px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
+    h1 { margin: 22px 0 18px; max-width: 720px; font-size: clamp(42px, 6.2vw, 70px); line-height: 1.02; letter-spacing: -.065em; }
+    .gradient-text { background: linear-gradient(100deg, #fff 8%, #a9c9ff 54%, #83e8d8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { max-width: 590px; margin: 0; color: var(--muted); font-size: clamp(16px, 2vw, 19px); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 9px; min-height: 48px; padding: 0 19px; border-radius: 12px; font-size: 14px; font-weight: 800; text-decoration: none; transition: transform .18s ease, border-color .18s ease, background .18s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { color: #07101b; background: linear-gradient(110deg, var(--cyan), #9bc0ff); box-shadow: 0 12px 34px rgba(94, 172, 232, .18); }
+    .btn-secondary { border: 1px solid var(--line); background: rgba(255,255,255,.035); color: var(--text); }
+    .hero-note { margin-top: 18px; color: #7f8da6; font-size: 12px; }
+    .product-panel {
+      position: relative; padding: 15px; border: 1px solid rgba(163, 188, 232, .2);
+      border-radius: 24px; background: linear-gradient(145deg, rgba(25, 38, 61, .94), rgba(12, 18, 31, .96));
+      box-shadow: 0 28px 90px rgba(0,0,0,.34), inset 0 1px rgba(255,255,255,.06);
+    }
+    .panel-top { display: flex; align-items: center; justify-content: space-between; padding: 5px 5px 14px; color: #a9b9d4; font-size: 11px; }
+    .window-dots { display: flex; gap: 5px; }
+    .window-dots i { width: 7px; height: 7px; border-radius: 50%; background: #71809a; opacity: .7; }
+    .editor-preview { display: grid; grid-template-columns: 1fr 105px; min-height: 265px; overflow: hidden; border: 1px solid rgba(170,190,230,.13); border-radius: 15px; background: #0b1220; }
+    .viewport { position: relative; display: grid; place-items: center; min-width: 0; background: radial-gradient(ellipse at 50% 38%, rgba(73, 114, 184, .22), transparent 55%), linear-gradient(180deg, #121e31, #0b1220); }
+    .viewport:before { content: ""; position: absolute; inset: 0; opacity: .24; background-image: linear-gradient(rgba(145,177,230,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(145,177,230,.18) 1px, transparent 1px); background-size: 25px 25px; mask-image: linear-gradient(transparent, black 25%, black 85%, transparent); }
+    .scene { position: relative; width: 160px; height: 160px; transform: perspective(520px) rotateX(58deg) rotateZ(-35deg); }
+    .platform { position: absolute; left: 16px; top: 50px; width: 128px; height: 90px; background: linear-gradient(135deg, #234b66, #18314d); border: 1px solid #4d91aa; box-shadow: 12px 14px 0 #101e32; }
+    .cube { position: absolute; left: 56px; top: 12px; width: 48px; height: 48px; background: linear-gradient(135deg, #9ae8dd, #5796d8); border: 1px solid #c1fff2; box-shadow: 9px 9px 0 #285078; }
+    .scene-caption { position: absolute; bottom: 13px; left: 14px; color: #8da4c6; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+    .inspector { padding: 13px 9px; border-left: 1px solid rgba(170,190,230,.13); color: #8fa2c2; font-size: 9px; }
+    .inspector strong { display: block; margin-bottom: 13px; color: #e1eaff; font-size: 10px; }
+    .inspector span { display: block; margin: 10px 0 5px; }
+    .fake-line { height: 5px; margin-bottom: 7px; border-radius: 5px; background: #263b59; }
+    .fake-line.short { width: 62%; }
+    .panel-foot { display: flex; justify-content: space-between; gap: 10px; padding: 13px 5px 2px; color: #7f91ae; font-size: 10px; }
+    .panel-foot b { color: #a7e9de; font-weight: 700; }
+    .section { padding: 76px 0; border-top: 1px solid var(--line); }
+    .section-heading { max-width: 690px; margin-bottom: 32px; }
+    .kicker { color: var(--cyan); font-size: 11px; font-weight: 850; letter-spacing: .13em; text-transform: uppercase; }
+    h2 { margin: 10px 0 12px; font-size: clamp(29px, 4vw, 42px); line-height: 1.12; letter-spacing: -.045em; }
+    .section-heading p, .muted { color: var(--muted); }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .feature {
+      min-height: 190px; padding: 23px; border: 1px solid var(--line); border-radius: 17px;
+      background: linear-gradient(145deg, rgba(23, 34, 54, .85), rgba(15, 23, 38, .8));
+    }
+    .feature-icon { width: 37px; height: 37px; display: grid; place-items: center; margin-bottom: 18px; border: 1px solid rgba(120,167,255,.22); border-radius: 11px; color: #a9c9ff; background: rgba(120,167,255,.09); font-size: 17px; }
+    .feature h3 { margin: 0 0 7px; font-size: 16px; }
+    .feature p { margin: 0; color: var(--muted); font-size: 13px; }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; counter-reset: step; }
+    .step { position: relative; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: rgba(17, 27, 44, .7); }
+    .step-num { display: block; margin-bottom: 18px; color: var(--cyan); font-size: 12px; font-weight: 900; letter-spacing: .1em; }
+    .step h3 { margin: 0 0 7px; font-size: 15px; }
+    .step p { margin: 0; color: var(--muted); font-size: 12px; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: stretch; }
+    .info-card { padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .info-card h3 { margin: 0 0 10px; font-size: 20px; }
+    .info-card p { color: var(--muted); font-size: 14px; }
+    .list { display: grid; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; }
+    .list li { display: flex; gap: 10px; color: #d3dced; font-size: 13px; }
+    .list li:before { content: "✓"; color: var(--cyan); font-weight: 900; }
+    .notice { padding: 15px 17px; border-left: 3px solid var(--purple); border-radius: 0 12px 12px 0; background: rgba(167,139,250,.08); color: #c9c0e8; font-size: 12px; }
+    .release-card { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 30px; border: 1px solid rgba(120,167,255,.24); border-radius: var(--radius); background: radial-gradient(ellipse at 100% 0%, rgba(82,130,220,.17), transparent 55%), var(--surface); }
+    .release-card h3 { margin: 0 0 6px; font-size: 23px; }
+    .release-card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .release-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+    .pill { padding: 5px 9px; border: 1px solid var(--line); border-radius: 999px; color: #bac8df; font-size: 10px; font-weight: 750; }
+    .faq { display: grid; gap: 10px; }
+    details { padding: 17px 19px; border: 1px solid var(--line); border-radius: 13px; background: rgba(17,27,44,.62); }
+    summary { cursor: pointer; font-size: 14px; font-weight: 750; }
+    details p { margin: 12px 0 0; color: var(--muted); font-size: 13px; }
+    .footer { padding: 30px 0 40px; border-top: 1px solid var(--line); color: #7f8da6; font-size: 12px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .footer a { color: #a9c9ff; text-decoration: none; }
+    @media (max-width: 800px) {
+      .hero-grid, .split { grid-template-columns: 1fr; }
+      .hero { padding-top: 65px; }
+      .product-panel { max-width: 560px; width: 100%; margin-inline: auto; }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 30px, var(--max)); }
+      .nav { min-height: 66px; }
+      .nav-links { gap: 12px; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero { padding: 55px 0 55px; }
+      h1 { font-size: clamp(40px, 13vw, 58px); }
+      .feature-grid, .steps { grid-template-columns: 1fr; }
+      .feature { min-height: 0; }
+      .release-card { align-items: flex-start; flex-direction: column; padding: 23px; }
+      .editor-preview { min-height: 220px; grid-template-columns: 1fr 88px; }
+      .scene { transform: perspective(460px) rotateX(58deg) rotateZ(-35deg) scale(.82); }
+      .section { padding: 58px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
 </head>
-
 <body>
+  <header class="topbar">
+    <nav class="container nav" aria-label="Navegação principal">
+      <a class="brand" href="#inicio" aria-label="Estúdio Speed, início">
+        <span class="brand-mark" aria-hidden="true">S</span><span>ESTÚDIO SPEED</span>
+      </a>
+      <div class="nav-links">
+        <a href="#recursos">Recursos</a>
+        <a href="#fluxo">Como funciona</a>
+        <a href="#seguranca">Segurança</a>
+        <a class="nav-cta" href="#download">Baixar Beta</a>
+      </div>
+    </nav>
+  </header>
 
-<header>
-    <div class="logo">ESTÚDIO SPEED</div>
-</header>
-
-<div class="hero">
-    <h1>Crie. Desenvolva. Publique.</h1>
-
-    <p>
-        Uma ferramenta de desenvolvimento para Roblox,
-        criada para permitir que qualquer pessoa possa
-        desenvolver jogos diretamente pelo celular.
-    </p>
-
-    <span class="beta">VERSÃO BETA DISPONÍVEL</span>
-</div>
-
-<main>
-
-    <section>
-        <h2>Sobre o projeto</h2>
-
-        <p class="description">
-            O Estúdio Speed é um editor mobile de desenvolvimento
-            para Roblox. O projeto nasceu com um objetivo:
-            dar oportunidade para pessoas que não possuem
-            um computador também criarem seus próprios jogos.
-        </p>
-    </section>
-
-    <section>
-        <h2>Recursos do editor</h2>
-
-        <div class="features">
-
-            <div class="feature">
-                <h3>Editor 3D</h3>
-                <p>Criação e edição de ambientes diretamente pelo celular.</p>
-            </div>
-
-            <div class="feature">
-                <h3>Scripts</h3>
-                <p>Editor de código e ferramentas para desenvolver sistemas.</p>
-            </div>
-
-            <div class="feature">
-                <h3>Animações</h3>
-                <p>Criação e edição de animações para personagens.</p>
-            </div>
-
-            <div class="feature">
-                <h3>Terreno</h3>
-                <p>Ferramentas para construir mapas e ambientes.</p>
-            </div>
-
-            <div class="feature">
-                <h3>Play Test</h3>
-                <p>Teste seus projetos durante o desenvolvimento.</p>
-            </div>
-
-            <div class="feature">
-                <h3>Publicação</h3>
-                <p>Ferramentas para publicar seus jogos na Roblox.</p>
-            </div>
-
+  <main id="inicio">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow"><span class="dot"></span> Projeto independente · Android · Beta</span>
+          <h1>Suas ideias de jogo. <span class="gradient-text">Direto do celular.</span></h1>
+          <p class="lead">O Estúdio Speed é um editor mobile independente para criar e desenvolver experiências Roblox sem depender de um computador para começar.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#download">↓&nbsp; Baixar para Android</a>
+            <a class="btn btn-secondary" href="https://github.com/seusobrenome985-prog/seusobrenome985-prog.github.io" target="_blank" rel="noopener noreferrer">Ver projeto no GitHub ↗</a>
+          </div>
+          <p class="hero-note">Versão pública disponível: Beta 1.0 · Consulte os detalhes antes de instalar.</p>
         </div>
+
+        <div class="product-panel" role="img" aria-label="Ilustração conceitual de um editor 3D mobile com viewport, peça e painel de propriedades. Não é uma captura de tela do aplicativo.">
+          <div class="panel-top"><span class="window-dots"><i></i><i></i><i></i></span><span>VISÃO CONCEITUAL DO EDITOR</span><span>●</span></div>
+          <div class="editor-preview">
+            <div class="viewport">
+              <div class="scene"><div class="platform"></div><div class="cube"></div></div>
+              <span class="scene-caption">Viewport 3D · ilustração</span>
+            </div>
+            <aside class="inspector">
+              <strong>Propriedades</strong>
+              <span>Workspace</span><div class="fake-line"></div><div class="fake-line short"></div>
+              <span>Position</span><div class="fake-line"></div>
+              <span>Material</span><div class="fake-line short"></div>
+              <span>Anchored</span><div class="fake-line"></div>
+            </aside>
+          </div>
+          <div class="panel-foot"><span>Prévia ilustrativa — não representa uma captura real</span><b>ESTÚDIO SPEED</b></div>
+        </div>
+      </div>
     </section>
 
-    <section class="download">
-        <h2>Baixe o Estúdio Speed</h2>
-
-        <p class="description">
-            Estúdio Speed Beta 1.0 para Android.
-            O download é disponibilizado pelo GitHub Releases.
-        </p>
-
-        <a
-            id="download-button"
-            class="button"
-            href="https://github.com/seusobrenome985-prog/seusobrenome985-prog.github.io/releases/download/v1.0.0-beta/app-Studio_Speed.apk"
-            aria-label="Baixar Estúdio Speed Beta 1.0 para Android"
-        >
-            Baixar APK
-        </a>
-
-        <p id="download-count" class="download-count" aria-live="polite">
-            Carregando contador...
-        </p>
-        <p style="margin: 5px 0 0; color: #8792a6; font-size: 11px;">
-            Contador fornecido por <a href="https://counterapi.com/" target="_blank" rel="noopener noreferrer" style="color: #9dbdff;">CounterAPI</a>.
-        </p>
-
-        <br>
-
-        <a
-            class="release-link"
-            href="https://github.com/seusobrenome985-prog/seusobrenome985-prog.github.io/releases/tag/v1.0.0-beta"
-            target="_blank"
-            rel="noopener noreferrer"
-        >
-            Ver detalhes da versão Beta 1.0
-        </a>
+    <section class="section" id="recursos">
+      <div class="container">
+        <div class="section-heading">
+          <span class="kicker">Ferramentas de criação</span>
+          <h2>Um fluxo de desenvolvimento pensado para mobile.</h2>
+          <p>Conheça as áreas principais apresentadas na versão Beta. A disponibilidade e o comportamento de cada ferramenta podem variar conforme a versão do aplicativo.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature"><span class="feature-icon">◇</span><h3>Editor 3D</h3><p>Crie e organize objetos no ambiente de edição, ajuste propriedades e monte a estrutura do seu projeto.</p></article>
+          <article class="feature"><span class="feature-icon">⌘</span><h3>Scripts</h3><p>Edite código e desenvolva a lógica dos seus sistemas dentro do fluxo de trabalho mobile.</p></article>
+          <article class="feature"><span class="feature-icon">◈</span><h3>Personagens e animações</h3><p>Acesse ferramentas de personagem e edição de animações para trabalhar movimentos.</p></article>
+          <article class="feature"><span class="feature-icon">▦</span><h3>Terreno e construção</h3><p>Monte mapas e ambientes usando as ferramentas de construção disponíveis no editor.</p></article>
+          <article class="feature"><span class="feature-icon">▷</span><h3>Play Test</h3><p>Teste o projeto durante o desenvolvimento e confira o resultado das alterações.</p></article>
+          <article class="feature"><span class="feature-icon">⇧</span><h3>Publicação</h3><p>Use o fluxo de publicação do aplicativo para enviar seu projeto à experiência Roblox configurada.</p></article>
+          <article class="feature"><span class="feature-icon">⌁</span><h3>Integração MCP</h3><p>Integração experimental para permitir que ferramentas compatíveis acionem operações do editor, conforme as permissões configuradas.</p></article>
+          <article class="feature"><span class="feature-icon">▤</span><h3>Prévia de interface</h3><p>Confira adaptações de interface e resoluções de dispositivos móveis durante a criação.</p></article>
+          <article class="feature"><span class="feature-icon">⚙</span><h3>Controles de desempenho</h3><p>Ajuste opções do editor, como comportamento da câmera e preferências de desempenho disponíveis no app.</p></article>
+        </div>
+      </div>
     </section>
 
-</main>
+    <section class="section" id="fluxo">
+      <div class="container">
+        <div class="section-heading">
+          <span class="kicker">Como funciona</span>
+          <h2>Da primeira peça ao teste da experiência.</h2>
+          <p>Um resumo do fluxo de trabalho. A publicação depende da configuração correta da experiência e das credenciais exigidas pelo Roblox.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><span class="step-num">01 / PROJETO</span><h3>Comece um mapa</h3><p>Abra um projeto existente ou escolha um modelo inicial disponível no aplicativo.</p></article>
+          <article class="step"><span class="step-num">02 / EDIÇÃO</span><h3>Construa e programe</h3><p>Adicione objetos, ajuste propriedades e trabalhe nos scripts e personagens.</p></article>
+          <article class="step"><span class="step-num">03 / TESTE</span><h3>Confira o resultado</h3><p>Use o modo de teste para verificar o comportamento do projeto antes de publicar.</p></article>
+          <article class="step"><span class="step-num">04 / PUBLICAÇÃO</span><h3>Envie para Roblox</h3><p>Configure os identificadores e a chave Open Cloud exigidos pelo fluxo de publicação.</p></article>
+        </div>
+      </div>
+    </section>
 
-<footer>
-    Estúdio Speed © 2026
-    <p>Desenvolvido com foco na criação mobile.</p>
-</footer>
+    <section class="section" id="seguranca">
+      <div class="container">
+        <div class="section-heading">
+          <span class="kicker">Transparência e segurança</span>
+          <h2>Saiba o que está usando.</h2>
+          <p>Confiança vem de informações claras — especialmente quando um fluxo de publicação ou automação envolve acesso à sua experiência.</p>
+        </div>
+        <div class="split">
+          <article class="info-card">
+            <h3>Cuidados com credenciais</h3>
+            <p>O fluxo de publicação pode solicitar uma chave da Roblox Open Cloud e identificadores da experiência. Trate essas informações como credenciais privadas.</p>
+            <ul class="list">
+              <li>Crie chaves com o menor conjunto de permissões necessário.</li>
+              <li>Restrinja o acesso à experiência correta sempre que possível.</li>
+              <li>Não compartilhe chaves, tokens ou cookies em prints e mensagens.</li>
+              <li>Revogue a chave se suspeitar que ela foi exposta.</li>
+            </ul>
+          </article>
+          <article class="info-card">
+            <h3>Integração MCP</h3>
+            <p>Uma integração de automação pode executar ações no editor. Use apenas ferramentas e comandos que você reconhece e entende.</p>
+            <ul class="list">
+              <li>Leia os comandos antes de autorizar a automação.</li>
+              <li>Mantenha o servidor MCP privado e restrito ao ambiente necessário.</li>
+              <li>Não exponha endereços locais ou endpoints privados publicamente.</li>
+              <li>Revise as alterações feitas no projeto antes de publicar.</li>
+            </ul>
+          </article>
+        </div>
+        <p class="notice" style="margin-top:16px">Nota de transparência: esta página não descreve como o aplicativo armazena ou transmite credenciais. Consulte a documentação técnica do app antes de inserir uma chave. Não forneça credenciais ao site.</p>
+      </div>
+    </section>
 
-<script>
-    // Usa JSONP diretamente: não depende de uma biblioteca JavaScript externa.
+    <section class="section" id="download">
+      <div class="container">
+        <div class="release-card">
+          <div>
+            <span class="kicker">Download oficial</span>
+            <h3>Estúdio Speed Beta 1.0</h3>
+            <p>Pacote Android disponibilizado na página de Releases deste repositório.</p>
+            <div class="release-meta"><span class="pill">Android</span><span class="pill">Beta</span><span class="pill">v1.0.0-beta</span></div>
+            <p id="download-count" aria-live="polite" style="margin-top:14px;font-size:12px">Contador de cliques: carregando…</p>
+          </div>
+          <div>
+            <a id="download-button" class="btn btn-primary" href="https://github.com/seusobrenome985-prog/seusobrenome985-prog.github.io/releases/download/v1.0.0-beta/app-Studio_Speed.apk">↓&nbsp; Baixar APK</a>
+            <br>
+            <a href="https://github.com/seusobrenome985-prog/seusobrenome985-prog.github.io/releases/tag/v1.0.0-beta" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:13px;color:#a9c9ff;font-size:12px">Ver notas e arquivo da versão ↗</a>
+          </div>
+        </div>
+        <p class="muted" style="font-size:11px;margin-top:12px">O contador de cliques é fornecido por CounterAPI, um serviço externo. O contador pode ficar indisponível sem afetar o link de download.</p>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-heading">
+          <span class="kicker">Perguntas frequentes</span>
+          <h2>Antes de começar.</h2>
+        </div>
+        <div class="faq">
+          <details><summary>O Estúdio Speed é um aplicativo oficial da Roblox?</summary><p>Não. O Estúdio Speed é um projeto independente e não é afiliado, patrocinado ou endossado pela Roblox Corporation.</p></details>
+          <details><summary>O aplicativo substitui o Roblox Studio para computador?</summary><p>Não afirmamos equivalência completa. O Estúdio Speed oferece um fluxo de edição mobile próprio, e os recursos podem ser diferentes dos disponíveis no Roblox Studio oficial.</p></details>
+          <details><summary>Por que a publicação solicita uma chave Open Cloud?</summary><p>O fluxo de publicação utiliza a Roblox Open Cloud. A chave deve ser criada na plataforma Roblox, com permissões mínimas e acesso limitado à experiência que você pretende atualizar.</p></details>
+          <details><summary>O que significa Beta?</summary><p>Significa que o aplicativo ainda está em desenvolvimento. Podem existir limitações, mudanças de interface e problemas que serão corrigidos em versões futuras.</p></details>
+          <details><summary>Onde encontro atualizações?</summary><p>As versões públicas e seus arquivos são publicados na seção Releases do GitHub do projeto.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong style="color:#dce7fa">ESTÚDIO SPEED</strong><br>Projeto independente para criação mobile.</div>
+      <div><a href="https://github.com/seusobrenome985-prog/seusobrenome985-prog.github.io" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/seusobrenome985-prog/seusobrenome985-prog.github.io/releases" target="_blank" rel="noopener noreferrer">Releases</a><br>© 2026 Estúdio Speed. Todos os direitos reservados.</div>
+    </div>
+    <div class="container" style="margin-top:18px">Roblox é uma marca registrada de seus respectivos proprietários. Este projeto não é afiliado à Roblox Corporation.</div>
+  </footer>
+
+  <script>
+    // Contador de cliques do download via CounterAPI. Se o serviço falhar,
+    // o link continua funcionando normalmente.
     (function () {
-        const namespace = "seusobrenome985-prog.github.io";
-        const action = "downloadClick";
-        const key = "studio-speed-apk";
-        const endpoint = "https://counterapi.com/api/" +
-            encodeURIComponent(namespace) + "/" +
-            encodeURIComponent(action) + "/" +
-            encodeURIComponent(key);
-        const countElement = document.getElementById("download-count");
-        const downloadButton = document.getElementById("download-button");
-        let callbackNumber = 0;
-        let downloadPending = false;
+      const namespace = "seusobrenome985-prog.github.io";
+      const action = "downloadClick";
+      const key = "studio-speed-apk";
+      const endpoint = "https://counterapi.com/api/" +
+        encodeURIComponent(namespace) + "/" +
+        encodeURIComponent(action) + "/" +
+        encodeURIComponent(key);
+      const countElement = document.getElementById("download-count");
+      const downloadButton = document.getElementById("download-button");
+      let callbackNumber = 0;
+      let downloadPending = false;
 
-        function showCount(value) {
-            const count = Number(value);
-            if (!Number.isFinite(count) || count < 0) {
-                countElement.textContent = "Contador temporariamente indisponível";
-                return;
-            }
+      function showCount(value) {
+        const count = Number(value);
+        if (!Number.isFinite(count) || count < 0) {
+          countElement.textContent = "Contador temporariamente indisponível";
+          return;
+        }
+        countElement.textContent = count.toLocaleString("pt-BR") +
+          (count === 1 ? " clique registrado" : " cliques registrados");
+      }
 
-            countElement.textContent = count.toLocaleString("pt-BR") +
-                (count === 1
-                    ? " clique registrado. Você pode ser o próximo!"
-                    : " cliques registrados. Você pode ser o próximo!");
+      function requestCounter(increment, callback, timeoutMs) {
+        const callbackName = "__studioSpeedCounterCallback" + (++callbackNumber);
+        const script = document.createElement("script");
+        let finished = false;
+        let timer;
+
+        function finish(error, result) {
+          if (finished) return;
+          finished = true;
+          window.clearTimeout(timer);
+          script.remove();
+          try { delete window[callbackName]; }
+          catch (_) { window[callbackName] = undefined; }
+          callback(error, result);
         }
 
-        function requestCounter(increment, callback, timeoutMs) {
-            const callbackName = "__studioSpeedCounterCallback" + (++callbackNumber);
-            const script = document.createElement("script");
-            let finished = false;
+        window[callbackName] = result => finish(null, result);
+        script.onerror = () => finish(new Error("Counter unavailable"));
+        const params = increment ? "?behavior=vote" : "?readOnly=true&behavior=vote";
+        script.src = endpoint + params + "&callback=" + callbackName;
+        timer = window.setTimeout(() => finish(new Error("Counter timeout")), timeoutMs);
+        document.head.appendChild(script);
+      }
 
-            function finish(error, result) {
-                if (finished) return;
-                finished = true;
-                window.clearTimeout(timer);
-                script.remove();
-                try {
-                    delete window[callbackName];
-                } catch (_) {
-                    window[callbackName] = undefined;
-                }
-                callback(error, result);
-            }
-
-            window[callbackName] = function (result) {
-                finish(null, result);
-            };
-
-            script.onerror = function () {
-                finish(new Error("Falha ao consultar o contador"));
-            };
-
-            const params = increment
-                ? "?behavior=vote"
-                : "?readOnly=true&behavior=vote";
-            script.src = endpoint + params + "&callback=" + callbackName;
-
-            const timer = window.setTimeout(function () {
-                finish(new Error("Tempo esgotado ao consultar o contador"));
-            }, timeoutMs);
-
-            document.head.appendChild(script);
+      requestCounter(false, (error, result) => {
+        if (error || !result || typeof result.value === "undefined") {
+          countElement.textContent = "Contador temporariamente indisponível";
+          return;
         }
+        showCount(result.value);
+      }, 6000);
 
-        // Consulta o total sem incrementar a contagem de visitas.
-        requestCounter(false, function (error, result) {
-            if (error || !result || typeof result.value === "undefined") {
-                countElement.textContent = "Contador temporariamente indisponível";
-                return;
-            }
-            showCount(result.value);
-        }, 6000);
-
-        // Registra o clique e só então inicia o download.
-        // Se o serviço não responder, o download começa após 1,8 segundo.
-        downloadButton.addEventListener("click", function (event) {
-            event.preventDefault();
-            if (downloadPending) return;
-
-            downloadPending = true;
-            const downloadUrl = downloadButton.href;
-            let navigated = false;
-
-            function continueDownload() {
-                if (navigated) return;
-                navigated = true;
-                window.location.assign(downloadUrl);
-            }
-
-            const fallback = window.setTimeout(continueDownload, 1800);
-
-            requestCounter(true, function (error, result) {
-                window.clearTimeout(fallback);
-                if (!error && result && typeof result.value !== "undefined") {
-                    showCount(result.value);
-                }
-                continueDownload();
-            }, 1600);
-        });
+      downloadButton.addEventListener("click", event => {
+        event.preventDefault();
+        if (downloadPending) return;
+        downloadPending = true;
+        const downloadUrl = downloadButton.href;
+        let navigated = false;
+        const continueDownload = () => {
+          if (navigated) return;
+          navigated = true;
+          window.location.assign(downloadUrl);
+        };
+        const fallback = window.setTimeout(continueDownload, 1800);
+        requestCounter(true, (error, result) => {
+          window.clearTimeout(fallback);
+          if (!error && result && typeof result.value !== "undefined") showCount(result.value);
+          continueDownload();
+        }, 1600);
+      });
     })();
-</script>
-
+  </script>
 </body>
 </html>
