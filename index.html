@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Documentação do Studio Speed: editor mobile independente para criar, editar, testar e publicar experiências Roblox pelo Android.">
   <meta property="og:title" content="Studio Speed — Documentação">
-  <meta property="og:description" content="Guias, recursos, segurança e downloads do Studio Speed para Android.">
+  <meta property="og:description" content="Documentação, recursos, orientações de segurança e perguntas frequentes do Studio Speed.">
   <meta property="og:type" content="website">
   <title>Studio Speed — Documentação</title>
   <style>
@@ -241,7 +241,7 @@
         <div class="nav-group">
           <div class="nav-label">Instalação</div>
           <div class="side-nav">
-            <a href="#download">Download</a>
+            <a href="#transparencia">Transparência e confiança</a>
             <a href="#perguntas">Perguntas frequentes</a>
           </div>
         </div>
@@ -270,7 +270,7 @@
             <div class="link-row"><div><strong>Como funciona</strong><small>Etapas básicas para começar um projeto e publicar.</small></div><a href="#como-funciona">Abrir seção →</a></div>
             <div class="link-row"><div><strong>Recursos e ferramentas</strong><small>Visão geral das áreas disponíveis no editor.</small></div><a href="#recursos">Abrir seção →</a></div>
             <div class="link-row"><div><strong>Segurança</strong><small>Cuidados com chaves Open Cloud e automações.</small></div><a href="#seguranca">Abrir seção →</a></div>
-            <div class="link-row"><div><strong>Download</strong><small>Acesse a versão Beta publicada no GitHub.</small></div><a href="#download">Abrir seção →</a></div>
+            <div class="link-row"><div><strong>Transparência e confiança</strong><small>O que verificar antes de usar integrações e credenciais.</small></div><a href="#transparencia">Abrir seção →</a></div>
           </div>
         </section>
 
@@ -338,23 +338,6 @@
           </ul>
         </section>
 
-        <hr class="rule">
-        <section class="doc-section" id="download">
-          <p class="eyebrow">Instalação</p>
-          <h2>Download</h2>
-          <p class="muted">A versão pública disponível está identificada como Beta 1.0. O arquivo de instalação é distribuído pela seção Releases do repositório do projeto.</p>
-          <div class="download-panel">
-            <div>
-              <h3>Studio Speed Beta 1.0</h3>
-              <p>Android · v1.0.0-beta · APK</p>
-            </div>
-            <a class="download-link" href="https://github.com/seusobrenome985-prog/seusobrenome985-prog.github.io/releases/download/v1.0.0-beta/app-Studio_Speed.apk">Baixar APK ↓</a>
-          </div>
-          <p><a href="https://github.com/seusobrenome985-prog/seusobrenome985-prog.github.io/releases/tag/v1.0.0-beta" target="_blank" rel="noopener noreferrer">Ver página da versão, arquivos e detalhes no GitHub ↗</a></p>
-          <div class="callout"><strong>Antes de instalar:</strong> confira se o arquivo veio da página oficial de Releases do projeto. Como o aplicativo está em Beta, podem existir limitações e problemas que serão corrigidos em versões futuras.</div>
-        </section>
-
-        <hr class="rule">
         <section class="doc-section" id="perguntas">
           <p class="eyebrow">Ajuda</p>
           <h2>Perguntas frequentes</h2>
@@ -365,6 +348,31 @@
           <details><summary>Onde encontro atualizações?</summary><p>As versões públicas e seus arquivos são publicados na seção Releases do GitHub do projeto.</p></details>
         </section>
 
+
+        <hr class="rule">
+        <section class="doc-section" id="transparencia">
+          <p class="eyebrow">Ajuda</p>
+          <h2>Transparência e confiança</h2>
+          <p class="muted">Segurança não deve depender apenas de uma promessa. Esta documentação explica limites conhecidos e orienta verificações independentes.</p>
+          <h3>O que esta documentação confirma — e o que não confirma</h3>
+          <ul>
+            <li>O Studio Speed é um projeto independente e não é um produto oficial da Roblox Corporation.</li>
+            <li>A publicação pode usar credenciais da Roblox Open Cloud; trate chaves e tokens como segredos.</li>
+            <li>A integração MCP é experimental e pode permitir alterações no projeto conforme as ferramentas e permissões habilitadas.</li>
+            <li>Esta página não comprova que cada versão do aplicativo foi auditada, nem certifica como todos os dados são armazenados ou transmitidos.</li>
+          </ul>
+          <h3>Boas práticas de desenvolvimento</h3>
+          <ul>
+            <li>Publique um histórico de versões com alterações, correções e problemas conhecidos.</li>
+            <li>Explique quais dados são processados, para onde são enviados, por quanto tempo são mantidos e como removê-los.</li>
+            <li>Documente o armazenamento de chaves e os serviços externos contatados, sem revelar segredos.</li>
+            <li>Fixe versões de componentes externos e publique hashes ou assinaturas verificáveis para downloads.</li>
+            <li>Peça confirmação antes de operações destrutivas ou publicação e registre claramente as ações automatizadas.</li>
+            <li>Disponibilize um canal para reportar vulnerabilidades e explique como os relatos serão tratados.</li>
+          </ul>
+          <div class="callout warning"><strong>Para quem usa o aplicativo:</strong> não compartilhe chaves Open Cloud, tokens MCP, cookies de sessão ou endereços de túneis privados. Se uma credencial for exposta, revogue-a e crie outra com permissões mínimas.</div>
+          <p class="muted">A confiança aumenta com código revisável, documentação atualizada, testes e correções públicas — não apenas com a aparência do site.</p>
+        </section>
         <footer class="footer">
           <div>Studio Speed — documentação do projeto independente.</div>
           <div class="footer-links">
